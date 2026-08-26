@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>JECRC AI & DS Attendance Tracker</title>
+  <meta name="description" content="Mobile-First Smart Attendance Tracker for AI & DS Semester 1 at JECRC Foundation">
+  <meta name="theme-color" content="#090d16">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/main.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            slate: {
+              750: '#233044',
+              850: '#151e2e',
+              950: '#090d16'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex justify-center selection:bg-blue-500 selection:text-white">
+
+  <!-- Mobile Screen Wrapper (Constrained for Desktop view, 100% on Mobile) -->
+  <div class="w-full max-w-md min-h-screen flex flex-col relative bg-slate-950 shadow-2xl border-x border-slate-900">
+    
+    <!-- Top Header Bar -->
+    <header class="sticky top-0 z-40 bg-slate-900/80 backdrop-blur-md border-b border-slate-800/80 px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center space-x-2.5">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center font-black text-white text-xs shadow-md">
+          JC
+        </div>
+        <div>
+          <h1 class="text-sm font-black text-white tracking-tight leading-none">JECRC Foundation</h1>
+          <span class="text-[10px] text-blue-400 font-bold uppercase tracking-wider">AI & DS • Semester 1</span>
+        </div>
+      </div>
+
+      <!-- Quick Action Icons -->
+      <div class="flex items-center space-x-1.5">
+        <button onclick="window.app.navigate('leaves')" class="p-2 text-slate-300 hover:text-white bg-slate-800/80 hover:bg-slate-700 rounded-xl text-xs transition" title="Leaves Planner">
+          🌴
+        </button>
+        <button onclick="window.app.openUploadModal()" class="p-2 text-slate-300 hover:text-white bg-slate-800/80 hover:bg-slate-700 rounded-xl text-xs transition" title="Upload Timetable">
+          📄
+        </button>
+        <button id="btnOpenSettings" class="p-2 text-slate-300 hover:text-white bg-slate-800/80 hover:bg-slate-700 rounded-xl text-xs transition" title="Settings">
+          ⚙️
+        </button>
+      </div>
+    </header>
+
+    <!-- Main View Dynamic Container -->
+    <main id="mainContent" class="flex-1 p-4 overflow-y-auto">
+      <div class="text-center py-20 text-slate-400 text-sm animate-pulse">
+        Loading attendance tracker...
+      </div>
+    </main>
+
+    <!-- Floating Toast Notification -->
+    <div id="toastNotification" class="fixed bottom-20 left-1/2 transform -translate-x-1/2 bg-slate-800 border border-slate-700 text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-2xl transition-all duration-300 opacity-0 translate-y-20 z-50 pointer-events-none text-center whitespace-nowrap">
+      Notification message
+    </div>
+
+    <!-- Modal Container -->
+    <div id="modalContainer"></div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="sticky bottom-0 z-40 bg-slate-900/90 backdrop-blur-lg border-t border-slate-800 px-2 py-2 flex items-center justify-around">
+      <button data-view="dashboard" class="nav-btn flex flex-col items-center justify-center p-1.5 text-blue-400 font-bold transition">
+        <span class="text-lg">🏠</span>
+        <span class="text-[10px] mt-0.5">Dashboard</span>
+      </button>
+
+      <button data-view="today" class="nav-btn flex flex-col items-center justify-center p-1.5 text-slate-400 hover:text-slate-200 transition">
+        <span class="text-lg">⚡</span>
+        <span class="text-[10px] mt-0.5">Today</span>
+      </button>
+
+      <button data-view="calendar" class="nav-btn flex flex-col items-center justify-center p-1.5 text-slate-400 hover:text-slate-200 transition">
+        <span class="text-lg">📅</span>
+        <span class="text-[10px] mt-0.5">Calendar</span>
+      </button>
+
+      <button data-view="subjects" class="nav-btn flex flex-col items-center justify-center p-1.5 text-slate-400 hover:text-slate-200 transition">
+        <span class="text-lg">📚</span>
+        <span class="text-[10px] mt-0.5">Subjects</span>
+      </button>
+
+      <button data-view="stats" class="nav-btn flex flex-col items-center justify-center p-1.5 text-slate-400 hover:text-slate-200 transition">
+        <span class="text-lg">📈</span>
+        <span class="text-[10px] mt-0.5">Stats</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- Load bundled script (Supports both file:/// direct click and http:// servers) -->
+  <script src="./js/app.bundle.js"></script>
+</body>
+</html>
